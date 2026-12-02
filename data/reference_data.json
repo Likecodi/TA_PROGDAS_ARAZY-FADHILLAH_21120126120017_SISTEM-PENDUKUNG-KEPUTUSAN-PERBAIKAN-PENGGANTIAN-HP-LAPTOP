@@ -1,0 +1,602 @@
+{
+  "repair_cost": {
+    "hp": [
+      {
+        "category": "Android",
+        "fault": "IC_Charging",
+        "min": 110000,
+        "max": 200000,
+        "estimate": 155000
+      },
+      {
+        "category": "Android",
+        "fault": "Battery",
+        "min": 78000,
+        "max": 500000,
+        "estimate": 184000
+      },
+      {
+        "category": "Android",
+        "fault": "Charging_Connector",
+        "min": 60000,
+        "max": 200000,
+        "estimate": 107000
+      },
+      {
+        "category": "Android",
+        "fault": "Software",
+        "min": 100000,
+        "max": 200000,
+        "estimate": 150000
+      },
+      {
+        "category": "Android",
+        "fault": "Speaker",
+        "min": 71000,
+        "max": 300000,
+        "estimate": 121000
+      },
+      {
+        "category": "Android",
+        "fault": "Camera",
+        "min": 52000,
+        "max": 159000,
+        "estimate": 69000
+      },
+      {
+        "category": "Android",
+        "fault": "IC_PA",
+        "min": 156000,
+        "max": 350000,
+        "estimate": 194000
+      },
+      {
+        "category": "Android",
+        "fault": "IC_Power",
+        "min": 150000,
+        "max": 300000,
+        "estimate": 217000
+      },
+      {
+        "category": "Android",
+        "fault": "eMMC",
+        "min": 75000,
+        "max": 450000,
+        "estimate": 263000
+      },
+      {
+        "category": "Android",
+        "fault": "LCD",
+        "min": 166000,
+        "max": 1000000,
+        "estimate": 366000
+      },
+      {
+        "category": "iOS",
+        "fault": "IC_Charging",
+        "min": 138000,
+        "max": 1949000,
+        "estimate": 798000
+      },
+      {
+        "category": "iOS",
+        "fault": "Battery",
+        "min": 74000,
+        "max": 915000,
+        "estimate": 457000
+      },
+      {
+        "category": "iOS",
+        "fault": "Charging_Connector",
+        "min": 49000,
+        "max": 649000,
+        "estimate": 299000
+      },
+      {
+        "category": "iOS",
+        "fault": "Software",
+        "min": 100000,
+        "max": 200000,
+        "estimate": 150000
+      },
+      {
+        "category": "iOS",
+        "fault": "Speaker",
+        "min": 104000,
+        "max": 480000,
+        "estimate": 254000
+      },
+      {
+        "category": "iOS",
+        "fault": "Camera",
+        "min": 64000,
+        "max": 159000,
+        "estimate": 64000
+      },
+      {
+        "category": "iOS",
+        "fault": "IC_PA",
+        "min": 138000,
+        "max": 1949000,
+        "estimate": 798000
+      },
+      {
+        "category": "iOS",
+        "fault": "IC_Power",
+        "min": 138000,
+        "max": 1949000,
+        "estimate": 798000
+      },
+      {
+        "category": "iOS",
+        "fault": "eMMC",
+        "min": 99000,
+        "max": 2409000,
+        "estimate": 709000
+      },
+      {
+        "category": "iOS",
+        "fault": "LCD",
+        "min": 163000,
+        "max": 1883000,
+        "estimate": 883000
+      }
+    ],
+    "laptop": [
+      {
+        "category": "Windows",
+        "fault": "Touchpad",
+        "min": 200000,
+        "max": 400000,
+        "estimate": 300000
+      },
+      {
+        "category": "Windows",
+        "fault": "Battery",
+        "min": 450000,
+        "max": 1250000,
+        "estimate": 850000
+      },
+      {
+        "category": "Windows",
+        "fault": "RAM_Memory",
+        "min": 250000,
+        "max": 800000,
+        "estimate": 525000
+      },
+      {
+        "category": "Windows",
+        "fault": "Keyboard",
+        "min": 200000,
+        "max": 600000,
+        "estimate": 400000
+      },
+      {
+        "category": "Windows",
+        "fault": "DC_Power_Jack",
+        "min": 100000,
+        "max": 400000,
+        "estimate": 250000
+      },
+      {
+        "category": "Windows",
+        "fault": "Storage_Drive",
+        "min": 200000,
+        "max": 1000000,
+        "estimate": 600000
+      },
+      {
+        "category": "Windows",
+        "fault": "Touchscreen",
+        "min": 870000,
+        "max": 2775000,
+        "estimate": 1966000
+      },
+      {
+        "category": "Windows",
+        "fault": "Display_Flex_Backlight",
+        "min": 100000,
+        "max": 400000,
+        "estimate": 250000
+      },
+      {
+        "category": "Windows",
+        "fault": "Cooling_Fan_System",
+        "min": 200000,
+        "max": 500000,
+        "estimate": 350000
+      },
+      {
+        "category": "Windows",
+        "fault": "Operating_System",
+        "min": 63000,
+        "max": 150000,
+        "estimate": 106000
+      },
+      {
+        "category": "Windows",
+        "fault": "AC_Adapter",
+        "min": 63000,
+        "max": 570000,
+        "estimate": 145000
+      },
+      {
+        "category": "Windows",
+        "fault": "LCD_Panel",
+        "min": 700000,
+        "max": 2000000,
+        "estimate": 1350000
+      },
+      {
+        "category": "Windows",
+        "fault": "Motherboard_Power_Circuit",
+        "min": 200000,
+        "max": 500000,
+        "estimate": 350000
+      },
+      {
+        "category": "Windows",
+        "fault": "USB_Port",
+        "min": 100000,
+        "max": 400000,
+        "estimate": 250000
+      },
+      {
+        "category": "Windows",
+        "fault": "Speaker_Audio",
+        "min": 100000,
+        "max": 300000,
+        "estimate": 200000
+      },
+      {
+        "category": "Mac",
+        "fault": "Touchpad",
+        "min": 400000,
+        "max": 2400000,
+        "estimate": 640000
+      },
+      {
+        "category": "Mac",
+        "fault": "Battery",
+        "min": 420000,
+        "max": 2490000,
+        "estimate": 729000
+      },
+      {
+        "category": "Mac",
+        "fault": "RAM_Memory",
+        "min": 800000,
+        "max": 800000,
+        "estimate": 800000
+      },
+      {
+        "category": "Mac",
+        "fault": "Keyboard",
+        "min": 320000,
+        "max": 2240000,
+        "estimate": 560000
+      },
+      {
+        "category": "Mac",
+        "fault": "DC_Power_Jack",
+        "min": 149000,
+        "max": 999000,
+        "estimate": 149000
+      },
+      {
+        "category": "Mac",
+        "fault": "Storage_Drive",
+        "min": 1350000,
+        "max": 5200000,
+        "estimate": 2950000
+      },
+      {
+        "category": "Mac",
+        "fault": "Touchscreen",
+        "min": 2149000,
+        "max": 16490000,
+        "estimate": 4099000
+      },
+      {
+        "category": "Mac",
+        "fault": "Display_Flex_Backlight",
+        "min": 375000,
+        "max": 375000,
+        "estimate": 375000
+      },
+      {
+        "category": "Mac",
+        "fault": "Cooling_Fan_System",
+        "min": 450000,
+        "max": 650000,
+        "estimate": 450000
+      },
+      {
+        "category": "Mac",
+        "fault": "Operating_System",
+        "min": 63000,
+        "max": 150000,
+        "estimate": 106000
+      },
+      {
+        "category": "Mac",
+        "fault": "AC_Adapter",
+        "min": 356000,
+        "max": 1999000,
+        "estimate": 1246000
+      },
+      {
+        "category": "Mac",
+        "fault": "LCD_Panel",
+        "min": 2149000,
+        "max": 16490000,
+        "estimate": 4099000
+      },
+      {
+        "category": "Mac",
+        "fault": "Motherboard_Power_Circuit",
+        "min": 899000,
+        "max": 4149000,
+        "estimate": 1899000
+      },
+      {
+        "category": "Mac",
+        "fault": "USB_Port",
+        "min": 149000,
+        "max": 999000,
+        "estimate": 149000
+      },
+      {
+        "category": "Mac",
+        "fault": "Speaker_Audio",
+        "min": 399000,
+        "max": 899000,
+        "estimate": 499000
+      }
+    ]
+  },
+  "market_price": {
+    "hp": [
+      {
+        "category": "Android",
+        "brand": "Samsung",
+        "series": "Galaxy A07",
+        "spec": "4 GB/128 GB, 4G, Android",
+        "price": 2379000
+      },
+      {
+        "category": "Android",
+        "brand": "Samsung",
+        "series": "Galaxy A17 5G",
+        "spec": "8 GB/256 GB, 5G, Android",
+        "price": 4779000
+      },
+      {
+        "category": "Android",
+        "brand": "Samsung",
+        "series": "Galaxy A26 5G",
+        "spec": "8 GB/256 GB, 5G, Android",
+        "price": 4979500
+      },
+      {
+        "category": "Android",
+        "brand": "Samsung",
+        "series": "Galaxy A37 5G",
+        "spec": "8 GB/256 GB, 5G, Android",
+        "price": 7259000
+      },
+      {
+        "category": "Android",
+        "brand": "Xiaomi",
+        "series": "Redmi 15C",
+        "spec": "6 GB/128 GB, 4G, Android",
+        "price": 2349000
+      },
+      {
+        "category": "Android",
+        "brand": "Xiaomi",
+        "series": "Redmi Note 15",
+        "spec": "6 GB/128 GB, 4G, Android",
+        "price": 2899000
+      },
+      {
+        "category": "Android",
+        "brand": "Xiaomi",
+        "series": "Redmi Note 15 5G",
+        "spec": "6 GB/128 GB, 5G, Android",
+        "price": 3499000
+      },
+      {
+        "category": "Android",
+        "brand": "Xiaomi",
+        "series": "Redmi Note 15 Pro 5G",
+        "spec": "8 GB/256 GB, 5G, Android",
+        "price": 5099000
+      },
+      {
+        "category": "Android",
+        "brand": "Xiaomi",
+        "series": "POCO C85",
+        "spec": "6 GB/128 GB, 4G, Android",
+        "price": 2249000
+      },
+      {
+        "category": "Android",
+        "brand": "Xiaomi",
+        "series": "POCO M7 Pro 5G",
+        "spec": "8 GB/256 GB, 5G, Android",
+        "price": 3399000
+      },
+      {
+        "category": "Android",
+        "brand": "realme",
+        "series": "P4x",
+        "spec": "4 GB/128 GB, Android",
+        "price": 2249000
+      },
+      {
+        "category": "Android",
+        "brand": "Infinix",
+        "series": "HOT 70",
+        "spec": "8 GB/128 GB, Android",
+        "price": 3799000
+      },
+      {
+        "category": "Android",
+        "brand": "OPPO",
+        "series": "A6 Pro 5G",
+        "spec": "5G, Android",
+        "price": 5299000
+      },
+      {
+        "category": "Android",
+        "brand": "vivo",
+        "series": "Y400",
+        "spec": "8 GB/128 GB, 4G, Android",
+        "price": 3199000
+      },
+      {
+        "category": "Android",
+        "brand": "vivo",
+        "series": "T5",
+        "spec": "6 GB/128 GB, 4G, Android",
+        "price": 3199000
+      },
+      {
+        "category": "iOS",
+        "brand": "Apple",
+        "series": "iPhone 15",
+        "spec": "128 GB, iOS",
+        "price": 15499000
+      },
+      {
+        "category": "iOS",
+        "brand": "Apple",
+        "series": "iPhone 16",
+        "spec": "128 GB, iOS",
+        "price": 17999000
+      },
+      {
+        "category": "iOS",
+        "brand": "Apple",
+        "series": "iPhone 17e",
+        "spec": "256 GB, iOS",
+        "price": 15999000
+      },
+      {
+        "category": "iOS",
+        "brand": "Apple",
+        "series": "iPhone 17",
+        "spec": "256 GB, iOS",
+        "price": 20499000
+      },
+      {
+        "category": "iOS",
+        "brand": "Apple",
+        "series": "iPhone 17 Pro",
+        "spec": "256 GB, iOS",
+        "price": 22999000
+      }
+    ],
+    "laptop": [
+      {
+        "category": "Windows",
+        "brand": "Advan",
+        "series": "Workmate",
+        "spec": "Ryzen 5 3500U, 8 GB RAM, SSD 256 GB, Windows",
+        "price": 5850000
+      },
+      {
+        "category": "Windows",
+        "brand": "Axioo",
+        "series": "Hype AMD X1",
+        "spec": "Athlon Gold 3150C, 8 GB RAM, SSD 128 GB, Windows",
+        "price": 5350000
+      },
+      {
+        "category": "Windows",
+        "brand": "Infinix",
+        "series": "Inbook Air XL442",
+        "spec": "Core i3-1215U, 8 GB RAM, SSD 256 GB, Windows",
+        "price": 5900000
+      },
+      {
+        "category": "Windows",
+        "brand": "HP",
+        "series": "245 G10",
+        "spec": "Ryzen 3 7320U, 8 GB RAM, SSD 256 GB, Windows",
+        "price": 6100000
+      },
+      {
+        "category": "Windows",
+        "brand": "Acer",
+        "series": "Aspire Lite 14 (AL14)",
+        "spec": "Intel N150, 8 GB RAM, SSD 256 GB, Windows",
+        "price": 6175000
+      },
+      {
+        "category": "Windows",
+        "brand": "Lenovo",
+        "series": "IdeaPad Slim 3 14IRU9",
+        "spec": "Core 3 100, 8 GB RAM, SSD 512 GB, Windows",
+        "price": 7389000
+      },
+      {
+        "category": "Windows",
+        "brand": "Lenovo",
+        "series": "IdeaPad Slim 3 (Ryzen 3 7320U)",
+        "spec": "Ryzen 3 7320U, 8 GB RAM, SSD 512 GB, Windows",
+        "price": 7499000
+      },
+      {
+        "category": "Windows",
+        "brand": "Lenovo",
+        "series": "IdeaPad Slim 3 (Ryzen 7 7735HS)",
+        "spec": "Ryzen 7 7735HS, 16 GB RAM, SSD 512 GB, Windows",
+        "price": 11588800
+      },
+      {
+        "category": "Windows",
+        "brand": "ASUS",
+        "series": "Vivobook 14 (A1404VAP)",
+        "spec": "Core 5 120U, 8 GB RAM, Windows",
+        "price": 8599000
+      },
+      {
+        "category": "Windows",
+        "brand": "ASUS",
+        "series": "Vivobook Go 14 (E1404FA)",
+        "spec": "Ryzen 5 7520U, 16 GB RAM, SSD 512 GB, Windows",
+        "price": 8899000
+      },
+      {
+        "category": "Windows",
+        "brand": "Acer",
+        "series": "Aspire Go 14",
+        "spec": "Core 5 120U, Windows",
+        "price": 9999500
+      },
+      {
+        "category": "Mac",
+        "brand": "Apple",
+        "series": "MacBook Neo",
+        "spec": "Chip A18 Pro, 8 GB RAM, SSD 256 GB, macOS",
+        "price": 13374000
+      },
+      {
+        "category": "Mac",
+        "brand": "Apple",
+        "series": "MacBook Air 13 M5",
+        "spec": "Chip M5, 16 GB RAM, SSD 512 GB, macOS",
+        "price": 24999000
+      },
+      {
+        "category": "Mac",
+        "brand": "Apple",
+        "series": "MacBook Air 15 M5",
+        "spec": "Chip M5, 16 GB RAM, SSD 512 GB, macOS",
+        "price": 28749000
+      }
+    ]
+  }
+}

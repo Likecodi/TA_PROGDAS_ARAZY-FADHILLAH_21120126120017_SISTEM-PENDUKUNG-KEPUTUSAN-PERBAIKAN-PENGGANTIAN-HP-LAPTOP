@@ -1,0 +1,556 @@
+{
+ "hp": {
+  "Battery_Drains_Fast": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Cracked": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Camera_Blurry": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Cannot_Charge": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Random_Restart": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_No_Sound": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Phone_Dead": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Cannot_Flash_Firmware": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Slow": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Signal_Drops": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Overheats": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Lines": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Camera_Cannot_Open": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Loose_Charger_Connection": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Bootloop": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_Distorted": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Power_Button_No_Response": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Internal_Storage_Not_Detected": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Percentage_Not_Increasing": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "No_Service_Message": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Unexpected_Shutdown_Before_Battery_Empty": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Flickers": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Camera_Force_Closes": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Intermittent_Charging": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Apps_Force_Close": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_Volume_Low": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Phone_Overheats_Near_Mainboard": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Cannot_Install_Apps": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Stops_Automatically": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Weak_Cellular_Signal": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Percentage_Fluctuates": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchscreen_Unresponsive": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Camera_Cannot_Focus": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Indicator_Absent": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "System_Lag": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_Audio_Cuts_Out": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Repeated_Power_Cycling": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Factory_Reset_Fails": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Indicator_Flashes": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Calls_Disconnect": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Swollen": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Black_Screen": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Camera_Flash_Fails": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Port_Damaged": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "System_Update_Fails": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_Fails_During_Call_or_Media": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Stuck_On_Boot_Logo": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charges_Only_In_Certain_Position": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Unstable_Cellular_Network": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  }
+ },
+ "laptop": {
+  "Laptop_Wont_Turn_On": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Laptop_Difficult_To_Start": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Power_Indicator_Not_Lit": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Laptop_Shuts_Down_When_Charger_Inserted": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Fan_Spins_Briefly_Then_Stops": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charger_Indicator_Not_Lit": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charger_Indicator_Blinks": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Laptop_Does_Not_Charge": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Indicator_Unstable": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Port_Loose": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Cuts_Out_When_Cable_Moves": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Charging_Only_At_Certain_Angle": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Not_Detected": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Drains_Quickly": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Battery_Percentage_Drops_Suddenly": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Laptop_Shuts_Off_When_Unplugged": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_No_Image": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Has_Lines": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Dead_Pixels_Visible": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Cracked_or_Partial_Image": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_White_Blank": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Dim_But_Image_Visible": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Screen_Flickers_On_Off": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Display_Colors_Change": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Display_Image_Unstable": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Backlight_Goes_Dark_After_Start": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchscreen_Not_Responding": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchscreen_Ghost_Touches": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchscreen_Only_Partly_Responsive": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Keyboard_Keys_Not_Responding": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Keyboard_Keys_Sticky_or_Repeat": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Continuous_Long_Beep_At_Startup": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Blue_Screen_During_Startup": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "System_Hangs_Frequently": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Memory_Not_Detected": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Memory_Diagnostic_Reports_Error": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Cannot_Enter_Operating_System": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Hard_Drive_Error_Message": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Storage_Not_Detected_In_BIOS": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "File_or_Data_Loading_Slow": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "File_Read_Write_Error": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Still_Slow_After_OS_Reinstall": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "OS_Installation_Fails": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "OS_Error_Messages": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "OS_Boot_Loop": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Boot_Takes_Several_Minutes": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Applications_Crash_or_Stop": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Laptop_Restarts_Unexpectedly": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "USB_Ports_Do_Not_Recognize_Devices": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "External_Storage_Not_Read": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "USB_Connection_Intermittent": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchpad_Cursor_Unstable": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchpad_Cursor_Not_Moving": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Touchpad_Click_Not_Responding": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Built_In_Speaker_No_Sound": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_Audio_Cuts_Out": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Speaker_Audio_Distorted": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Laptop_Overheats": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Fan_Unusually_Loud": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Fan_Does_Not_Spin": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  },
+  "Thermal_Shutdown_Under_Load": {
+   "Ya": 1,
+   "Tidak": 0,
+   "Tidak tahu": null
+  }
+ }
+}
