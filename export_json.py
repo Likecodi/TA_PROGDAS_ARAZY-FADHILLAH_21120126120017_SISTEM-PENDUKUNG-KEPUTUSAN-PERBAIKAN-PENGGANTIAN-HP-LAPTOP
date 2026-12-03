@@ -1,9 +1,3 @@
-"""Ubah sheet 3-6 workbook (biaya perbaikan dan harga pasar) menjadi data/reference_data.json.
-
-Pemakaian:
-    python export_json.py
-    python export_json.py file_harga_pasar.xlsx   (bila sheet pasar ada di berkas lain)
-"""
 import json
 import sys
 from pathlib import Path

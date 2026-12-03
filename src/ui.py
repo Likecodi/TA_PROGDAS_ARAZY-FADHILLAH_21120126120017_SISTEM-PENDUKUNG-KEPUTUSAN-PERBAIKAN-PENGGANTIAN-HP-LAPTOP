@@ -10,6 +10,7 @@ from .history_service import HistoryService
 from .model_service import ModelService
 from .widgets import bar_chart, legend_row, make_card, make_label
 
+
 def pretty_time(value):
     try:
         return datetime.fromisoformat(str(value)).astimezone().strftime("%d/%m/%Y %H:%M")
@@ -59,7 +60,6 @@ class MainWindow(QMainWindow):
         self.navigate("Analisis")
 
     def navigate(self, name):
-        """Pindah halaman; bila ada jawaban yang belum disimpan, minta konfirmasi dulu."""
         if (self.current_page == "Analisis" and name != "Analisis" and self.analysis.has_unsaved()
                 and not self.analysis.ask("Pindah halaman?", "Ada jawaban atau hasil yang belum disimpan. "
                                           "Sesi tetap dipertahankan jika kamu kembali ke Analisis.", "Pindah", "Tetap di sini")):
@@ -218,17 +218,6 @@ class MainWindow(QMainWindow):
         page.setWidget(body)
         return page
 
-    def _chart_card(self, title, host_name):
-        card = make_card()
-        layout = QVBoxLayout(card)
-        layout.setContentsMargins(18, 14, 18, 14)
-        layout.addWidget(make_label(title, "accentText"))
-        host = QVBoxLayout()
-        setattr(self, host_name, host)
-        layout.addLayout(host)
-        layout.addStretch(1)
-        return card
-
     def refresh_model_info(self):
         kind = self.info_device.currentData()
         clear_layout(self.info_chart_host)
@@ -284,7 +273,6 @@ def record_cost(record, model_name):
 
 
 def describe_record(record):
-    """Ringkasan satu catatan riwayat dalam HTML sederhana."""
     rows = [f"<h3>{escape(DEVICE_LABELS.get(record.get('device_type'), ''))} · {escape(str(record.get('category') or '-'))}</h3>"]
     brand = f"{record.get('brand', '')} {record.get('model', '')}".strip()
     if brand:

@@ -9,3 +9,4 @@ venv/
 .DS_Store
 *:Zone.Identifier
 data/analysis_history*.json
+pelajari_ini.html

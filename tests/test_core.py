@@ -50,7 +50,7 @@ def test_reference_lookup_and_cost_validation():
     svc=DataService()
     assert svc.cost_problems==[]
     assert svc.cost_lookup('hp','Android','Battery')==(78000.0,500000.0,184000.0)
-    assert svc.cost_lookup('hp','iOS','battery')==(74000.0,915000.0,457000.0)   # kategori beda -> harga beda
+    assert svc.cost_lookup('hp','iOS','battery')==(74000.0,915000.0,457000.0)
     assert svc.cost_lookup('laptop','Windows','RAM_Memory')==(250000.0,800000.0,525000.0)
     assert svc.cost_lookup('hp','Android','not-a-class') is None
 
@@ -60,7 +60,7 @@ def test_history_safe_roundtrip_and_corrupt_file_backed_up(tmp_path):
     assert hist.get('x')['answers']['unknown'] is None and hist.get('x')['number']==3 and hist.get('x')['category']=='Android'
     assert json.loads(path.read_text())[0]['id']=='x'
     assert hist.filter('x') and hist.filter('android') and hist.delete('x') and hist.read_all()==[]
-    path.write_text('{bad')                                      # rusak: tidak crash, dicadangkan, mulai daftar baru
+    path.write_text('{bad')
     assert hist.read_all()==[]
     backups=list(tmp_path.glob('history.rusak-*.json')); assert len(backups)==1 and backups[0].read_text()=='{bad' and not path.exists()
     hist.add({'id':'y'}); assert [r['id'] for r in hist.read_all()]==['y']
@@ -69,15 +69,15 @@ def test_history_empty_and_wrong_shape_files_do_not_crash(tmp_path):
     path=tmp_path/'history.json'; hist=HistoryService(path)
     path.write_text('');            assert hist.read_all()==[] and not list(tmp_path.glob('*.rusak-*'))
     path.write_text('  \n');         assert hist.read_all()==[]
-    path.write_text('{"a": 1}');    assert hist.read_all()==[] and len(list(tmp_path.glob('*.rusak-*')))==1   # bukan daftar
-    path.write_text('[1, 2]');      assert hist.read_all()==[]                                              # bukan daftar catatan
+    path.write_text('{"a": 1}');    assert hist.read_all()==[] and len(list(tmp_path.glob('*.rusak-*')))==1
+    path.write_text('[1, 2]');      assert hist.read_all()==[]
 
 def test_history_atomic_write_leaves_no_temp_files_and_caps_entries(tmp_path, monkeypatch):
     import src.history_service as hs
     hist=HistoryService(tmp_path/'h.json'); hist.add({'id':'a'})
-    assert [p.name for p in tmp_path.iterdir()]==['h.json']      # tidak ada berkas .tmp tersisa
+    assert [p.name for p in tmp_path.iterdir()]==['h.json']
     monkeypatch.setattr(hs,'MAX_HISTORY_ENTRIES',1)
-    with pytest.raises(RuntimeError): hist.add({'id':'b'})        # lewat batas: ditolak, bukan menghapus yang lama
+    with pytest.raises(RuntimeError): hist.add({'id':'b'})
     assert [r['id'] for r in hist.read_all()]==['a']
 
 def test_model_independent_predictions_partial_and_reload(bundle_file,tmp_path):
@@ -94,15 +94,14 @@ def qt_app():
     return app
 
 
-# ---- Kategori dan data biaya ----
 def _rows(*items):
     return [dict(zip(['category', 'fault', 'min', 'max', 'estimate'], item)) for item in items]
 
 def test_profile_category_validation_and_inheritance():
     assert issubclass(HPProfile,DeviceProfile) and issubclass(LaptopProfile,DeviceProfile)
     assert HPProfile('','','iOS').label()=='HP · iOS' and LaptopProfile(category='Mac').label()=='Laptop · Mac'
-    with pytest.raises(ValueError): HPProfile(category='Windows')     # kategori laptop tidak boleh di HP
-    with pytest.raises(ValueError): LaptopProfile()                   # kategori wajib
+    with pytest.raises(ValueError): HPProfile(category='Windows')
+    with pytest.raises(ValueError): LaptopProfile()
 
 def test_cost_validation_text_numbers_and_negative():
     costs,problems=parse_cost_rows(_rows(['Android',' Battery ','Rp 100.000','250000','175000'],['Android','LCD',-1,5,2],['Android','Speaker','abc',5,2]),'hp')
@@ -118,21 +117,20 @@ def test_cost_coverage_every_class_every_category():
     for kind in ('hp','laptop'):
         classes=joblib.load(MODEL_FILES[kind])['metadata']['class_names']
         assert check_cost_coverage(svc.costs,kind,classes)==[]
-    assert check_cost_coverage({}, 'hp', ['Battery'])   # tanpa data -> ada masalah dilaporkan
+    assert check_cost_coverage({}, 'hp', ['Battery'])
 
 def test_cost_display_rules():
     svc=DataService()
-    same=describe_cost(svc.cost_lookup('laptop','Mac','RAM_Memory'))        # Min = Max
+    same=describe_cost(svc.cost_lookup('laptop','Mac','RAM_Memory'))
     assert same['headline']=='Sekitar Rp800.000' and same['range']=='' and 'harga mulai' in same['note']
-    low=describe_cost(svc.cost_lookup('hp','iOS','Camera'))                 # Tengah = Min
+    low=describe_cost(svc.cost_lookup('hp','iOS','Camera'))
     assert low['headline']=='Mulai dari Rp64.000' and 'kisaran' in low['range']
-    wide=describe_cost(svc.cost_lookup('laptop','Mac','Touchscreen'))       # Max > 5x Min
+    wide=describe_cost(svc.cost_lookup('laptop','Mac','Touchscreen'))
     assert 'rentang lebar' in wide['note'].lower() and wide['headline']=='Perkiraan Rp4.099.000'
     assert describe_cost(None)['headline']=='Belum tersedia'
 
 
 def test_golden_encoding_unchanged():
-    """Ya=1, Tidak=0, Tidak tahu=NaN untuk setiap fitur; teks pertanyaan tidak boleh mengubahnya."""
     golden=json.loads(Path(__file__).with_name('golden_encoding.json').read_text())
     svc=DataService()
     for kind,features in golden.items():
@@ -144,7 +142,6 @@ def test_golden_encoding_unchanged():
                 assert (None if pd.isna(got) else int(got))==expected[label]
 
 
-# ---- Pertanyaan ----
 import re
 from src.question_texts import QUESTION_TEXTS
 JARGON = ["IC", "eMMC", "flex", "backlight", "ghost", "BIOS", "firmware", "bootloop", "mainboard", "RAM", "SSD", "LCD", "PA", "CPU", "boot"]
@@ -154,7 +151,7 @@ def _bundle_features(kind):
 
 @pytest.mark.parametrize('kind',['hp','laptop'])
 def test_question_features_match_model_bundle(kind):
-    assert set(QUESTION_TEXTS[kind])==set(_bundle_features(kind))   # tidak ada yang tertinggal atau berlebih
+    assert set(QUESTION_TEXTS[kind])==set(_bundle_features(kind))
     assert list(DataService().feature_names(kind))==_bundle_features(kind)
 
 @pytest.mark.parametrize('kind',['hp','laptop'])
@@ -162,13 +159,12 @@ def test_question_text_rules(kind):
     seen=set()
     for feature,(text,help_text,example) in QUESTION_TEXTS[kind].items():
         assert text.strip() and help_text.strip() and example.strip(), feature
-        assert text.endswith('?') and 8<=len(text.split())<=20, feature   # 8-20 kata
+        assert text.endswith('?') and 8<=len(text.split())<=20, feature
         assert text not in seen, f'teks ganda: {feature}'; seen.add(text)
         for term in JARGON:
             if re.search(rf'\b{term}\b',text): assert term in help_text, f'{feature}: istilah {term} di teks tanpa penjelasan di help'
 
 
-# ---- UI tiga tahap, maskot, tema ----
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtTest import QTest
@@ -180,7 +176,7 @@ QSS = Path(__file__).resolve().parents[1] / 'src' / 'theme.qss'
 def window(qt_app, tmp_path):
     qt_app.setStyleSheet(QSS.read_text(encoding='utf-8'))
     w = MainWindow(history_service=HistoryService(tmp_path / 'history.json'))
-    w.analysis.ask = lambda *args, **kwargs: True      # dialog konfirmasi otomatis "ya" saat uji
+    w.analysis.ask = lambda *args, **kwargs: True
     w.analysis.tell = lambda *args, **kwargs: None
     w.resize(1180, 760); w.show(); w.activateWindow(); QTest.qWaitForWindowActive(w)
     yield w
@@ -204,26 +200,26 @@ def test_gui_smoke_three_pages_and_navigation(window):
 def test_setup_stage_requires_category(window):
     page = window.analysis
     assert page.stages.currentIndex() == SETUP and not page.start_button.isEnabled()
-    assert page.category_title.isHidden()                       # kartu kategori muncul setelah jenis dipilih
+    assert page.category_title.isHidden()
     page.device_buttons['hp'].click()
     assert [n for n, b in page.category_buttons.items() if not b.isHidden()] == ['Android', 'iOS']
     assert not page.start_button.isEnabled()
     page.category_buttons['iOS'].click(); assert page.start_button.isEnabled()
-    page.device_buttons['laptop'].click()                       # ganti jenis -> kategori direset
+    page.device_buttons['laptop'].click()
     assert not page.start_button.isEnabled() and [n for n, b in page.category_buttons.items() if not b.isHidden()] == ['Mac', 'Windows']
-    assert page.details.isHidden()                              # detail opsional terlipat bawaan
+    assert page.details.isHidden()
     shot(window, 'v3_02_persiapan_kategori')
 
 def test_one_click_answer_back_and_undo_restores_queue(window):
     page = start(window); session = page.session
     assert page.stages.currentIndex() == DIAGNOSIS and page.chip.text() == 'HP · Android'
     first = page._current; before = (dict(session.answers), list(session.asked_order), list(session.queue))
-    page.answer(1)                                              # satu klik langsung menyimpan dan maju
+    page.answer(1)
     assert session.answers[first] == 1 and page._current != first and page.counter.text() == 'Pertanyaan 2 dari ±20'
     assert page.back_button.isEnabled()
     page.go_back()
     assert (dict(session.answers), list(session.asked_order), list(session.queue)) == before and page._current == first
-    page.go_back()                                              # di pertanyaan pertama Kembali tetap aktif -> Persiapan
+    page.go_back()
     assert page.stages.currentIndex() == SETUP
 
 def test_skip_is_nan_not_zero_in_ui_flow(window):
@@ -236,11 +232,11 @@ def test_finish_needs_min_answers_and_asks_confirmation(window):
     assert not page.finish_button.isEnabled()
     for _ in range(MIN_ANSWERED - 1): page.answer(0)
     assert not page.finish_button.isEnabled()
-    page.answer(None)                                           # Tidak yakin tidak dihitung
+    page.answer(None)
     assert not page.finish_button.isEnabled()
     page.answer(1); assert page.finish_button.isEnabled()
     asked = []; page.ask = lambda *a, **k: asked.append(a[0]) or False
-    page.finish_diagnosis(); assert asked and page.stages.currentIndex() == DIAGNOSIS   # tolak -> tetap di diagnosis
+    page.finish_diagnosis(); assert asked and page.stages.currentIndex() == DIAGNOSIS
 
 def test_keyboard_shortcuts(window):
     page = start(window); first = page._current
@@ -258,7 +254,7 @@ def test_review_changes_recompute_and_keep_undo(window):
     assert dialog.changes() == {session.asked_order[0]: 0}
     for feature, value in dialog.changes().items(): session.answer(feature, value)
     assert session.answers[session.asked_order[0]] == 0
-    assert len(set(session.asked_order)) == len(session.asked_order)      # tidak ada pertanyaan ganda
+    assert len(set(session.asked_order)) == len(session.asked_order)
     assert session.undo() and session.answers[session.asked_order[0]] == 1
 
 def test_result_stage_cost_save_and_new_diagnosis(window):
@@ -285,7 +281,6 @@ def test_result_stage_cost_save_and_new_diagnosis(window):
 
 def test_touchscreen_mac_note_shown(window):
     page = start(window, 'laptop', 'Mac')
-    # catatan hanya muncul bila kelas Touchscreen terprediksi; di sini uji langsung pengisi kartu
     widgets = next(iter(page.model_cards.values()))
     page._fill_model_card(widgets, {'prediction': 'Touchscreen', 'probabilities': {'Touchscreen': 1.0}}, None)
     assert 'MacBook' in widgets['na'].text() and widgets['cost'].text() == 'Belum tersedia'
@@ -299,9 +294,8 @@ def test_unsaved_session_asks_before_leaving(window):
     page = start(window); page.answer(1)
     asked = []; page.ask = lambda *a, **k: asked.append(a[0]) or False
     window.navigate('Log Analisis')
-    assert asked and window.current_page == 'Analisis'          # ditolak -> tetap di Analisis
+    assert asked and window.current_page == 'Analisis'
 
-# ---- Maskot ----
 DUMMY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400"><rect width="300" height="400" fill="#00ff00"/></svg>'
 
 def pixel(widget, x, y):
@@ -313,7 +307,7 @@ def test_mascot_real_assets_cover_every_state(qt_app):
         widget.set_state(state); assert widget.uses_svg() and not widget.grab().isNull()
 
 def test_mascot_without_assets_does_not_crash(qt_app, tmp_path):
-    widget = MascotWidget(asset_dir=tmp_path)                   # folder kosong = tanpa aset
+    widget = MascotWidget(asset_dir=tmp_path)
     widget.resize(300, 400); widget.show()
     for state in MASCOT_STATES:
         widget.set_state(state); assert not widget.uses_svg() and not widget.grab().isNull()
@@ -324,19 +318,19 @@ def test_mascot_dummy_svg_for_one_state_only(qt_app, tmp_path):
     widget = MascotWidget(asset_dir=tmp_path); widget.resize(500, 400); widget.show()
     widget.set_state('happy'); assert widget.uses_svg()
     rect = widget.portrait_rect()
-    assert abs(rect.width() / rect.height() - 0.75) < 1e-6      # kotak 3:4, tidak diregangkan
-    assert pixel(widget, 250, 200).name() == '#00ff00'          # tengah: gambar
-    assert pixel(widget, 20, 200).name() != '#00ff00'           # tepi lebar: kosong (tidak diregangkan/dipotong)
+    assert abs(rect.width() / rect.height() - 0.75) < 1e-6
+    assert pixel(widget, 250, 200).name() == '#00ff00'
+    assert pixel(widget, 20, 200).name() != '#00ff00'
     assert pixel(widget, int(rect.left()) + 2, 200).name() == '#00ff00'
-    widget.set_state('idle'); assert not widget.uses_svg()      # state lain tetap placeholder
-    (tmp_path / 'worried.svg').write_text('bukan svg')           # berkas rusak -> tidak digambar, tanpa error
+    widget.set_state('idle'); assert not widget.uses_svg()
+    (tmp_path / 'worried.svg').write_text('bukan svg')
     widget = MascotWidget(asset_dir=tmp_path); widget.set_state('worried'); assert not widget.uses_svg() and not widget.grab().isNull()
 
 def test_mascot_panel_hides_bubble_when_narrow(qt_app):
     from src.widgets import MascotPanel
     panel = MascotPanel(); panel.show()
     panel.resize(300, 600); assert not panel.bubble.isHidden()
-    panel.setMinimumWidth(0)                                    # uji perilaku di lebar yang lebih sempit dari minimum biasa
+    panel.setMinimumWidth(0)
     panel.resize(200, 600); QApplication.processEvents(); assert panel.bubble.isHidden()
 
 def test_theme_tokens_in_sync_with_qss():
@@ -344,7 +338,6 @@ def test_theme_tokens_in_sync_with_qss():
     for name, value in COLORS.items(): assert value.lower() in qss, name
 
 
-# ---- Logika pertanyaan ----
 import random
 from src.config import SOFT_LIMIT_QUESTIONS, SAME_ANSWER_LIMIT
 
@@ -361,7 +354,7 @@ def test_question_flow_limits_no_duplicates_no_dead_end(kind, strategy):
             value={'yes':1,'no':0,'unknown':None,'random':rng.choice([1,0,None])}[strategy]
             q.answer(f,value)
             assert len(q.asked_order)<=SOFT_LIMIT_QUESTIONS
-        assert len(seen)==SOFT_LIMIT_QUESTIONS             # tidak pernah buntu sebelum batas; berhenti tepat di batas
+        assert len(seen)==SOFT_LIMIT_QUESTIONS
 
 def test_undo_restores_answers_and_queue_exactly_step_by_step():
     feats=DataService().feature_names('laptop'); q=Questionnaire(feats,'laptop'); rng=random.Random(11); states=[]
@@ -394,15 +387,14 @@ def test_workbook_has_ml_and_reference_sheets():
         assert len(pd.read_excel(WORKBOOK_PATH,sheet_name=sheet))==rows
 
 
-# ---- Grafik dan komponen tampilan ----
 def test_cost_chart_is_horizontal_and_skips_missing(qt_app):
     import pyqtgraph as pg
     from src.analysis_page import cost_chart, cost_items
     chart = cost_chart(cost_items({'decision_tree': 1_500_000, 'naive_bayes': None}, 3_000_000))
     assert isinstance(chart, pg.PlotWidget) and chart.getViewBox().yInverted()
     bars = [i for i in chart.getPlotItem().items if isinstance(i, pg.BarGraphItem)][0]
-    assert list(bars.opts['width']) == [1.5, 3.0] and bars.opts['x0'] == 0       # batang mendatar mulai dari 0; None tidak digambar
-    assert not isinstance(cost_chart(cost_items({}, None)), pg.PlotWidget)       # tanpa data -> pesan, bukan grafik kosong
+    assert list(bars.opts['width']) == [1.5, 3.0] and bars.opts['x0'] == 0
+    assert not isinstance(cost_chart(cost_items({}, None)), pg.PlotWidget)
 
 def test_accuracy_chart_two_series_from_metadata(qt_app):
     import pyqtgraph as pg
@@ -419,7 +411,6 @@ def test_probability_list_shows_top_items_only(qt_app):
     assert widget.rows[2][2].isHidden()
 
 
-# ---- Pertanyaan mengerucut (5 awal, 10 pendalaman, 5 antisipasi) dan validasi jawaban ----
 from src.questionnaire import class_profile, PHASES
 from src.config import INITIAL_QUESTIONS, DETAIL_QUESTIONS, TARGET_QUESTIONS
 
@@ -448,7 +439,7 @@ def test_funnel_narrows_according_to_answers_and_undo_is_exact(kind):
         q = Questionnaire(feats, kind, prof)
         for _ in range(INITIAL_QUESTIONS): q.answer(q.available(), value)
         return q.available()
-    assert sixth(1) != sixth(0)                              # pertanyaan pendalaman mengikuti jawaban awal
+    assert sixth(1) != sixth(0)
     q = Questionnaire(feats, kind, prof); rng = random.Random(3); states = []
     for _ in range(14):
         states.append((dict(q.answers), list(q.asked_order), list(q.queue))); q.answer(q.available(), rng.choice([1, 0, None]))
@@ -457,7 +448,7 @@ def test_funnel_narrows_according_to_answers_and_undo_is_exact(kind):
 
 def test_funnel_detail_questions_target_leading_candidates():
     feats, prof = _funnel('laptop'); q = Questionnaire(feats, 'laptop', prof)
-    row = prof.loc['Battery'] > 0.5 if 'Battery' in prof.index else prof.iloc[0] > 0.5   # pasien yang gejalanya khas satu kelas
+    row = prof.loc['Battery'] > 0.5 if 'Battery' in prof.index else prof.iloc[0] > 0.5
     target = 'Battery' if 'Battery' in prof.index else prof.index[0]
     for _ in range(20):
         f = q.available(); q.answer(f, int(row[f]))
@@ -494,9 +485,9 @@ def test_ui_refuses_degenerate_answers(window, values):
     page = start(window)
     for v in values: page.answer(v)
     assert not page.finish_button.isEnabled() and page.finish_hint.text()
-    page.finish_diagnosis(); page.show_results()                    # jalur langsung pun ditolak
+    page.finish_diagnosis(); page.show_results()
     assert page.stages.currentIndex() == DIAGNOSIS and not page._results
-    page.answer(1 if values[0] == 0 else 0)                         # satu jawaban berlawanan: boleh bila sudah ≥5 Ya/Tidak
+    page.answer(1 if values[0] == 0 else 0)
     if values[0] is not None: assert page.finish_button.isEnabled() and not page.finish_hint.text()
 
 
@@ -504,13 +495,12 @@ def test_model_info_page_has_stats_chart_and_no_duplicate_table(window):
     window.navigate('Informasi Model')
     meta = window.models.metadata('hp')
     assert window.info_stats['features'].text() == str(len(meta['feature_names'])) and window.info_stats['classes'].text() == str(len(meta['class_names']))
-    assert window.info_faults.text() and window.info_chart_host.count() == 2        # legenda + satu grafik
+    assert window.info_faults.text() and window.info_chart_host.count() == 2
     window.info_device.setCurrentIndex(window.info_device.findData('laptop'))
     assert window.info_stats['classes'].text() == str(len(window.models.metadata('laptop')['class_names']))
     shot(window, 'v3_07_info_model')
 
 
-# ---- Data referensi (JSON) dan saran harga pasar ----
 def test_reference_json_matches_workbook_cost_sheets():
     import json
     from src.config import REFERENCE_PATH
@@ -539,7 +529,7 @@ def test_market_options_follow_category_and_price_order():
             assert all(any(r['category'] == category and f"{r['brand']} {r['series']}" == o['name'] for r in svc.market[kind]) for o in options)
     assert pick_market_options([], 'Android') == []
     one = pick_market_options([{'category': 'Mac', 'brand': 'A', 'series': 'B', 'spec': 'x', 'price': 5}], 'Mac')
-    assert len(one) == 1                                       # hanya satu data: tidak diulang
+    assert len(one) == 1
 
 def test_missing_reference_file_does_not_break_diagnosis(tmp_path):
     svc = DataService(reference_path=tmp_path / 'tidak_ada.json')

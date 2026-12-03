@@ -29,7 +29,6 @@ def legend_row(entries):
 
 
 def bar_chart(labels, series, x_label, fmt, x_max=None, label_width=150, label_inside=False):
-    """Batang horizontal. series: [(nama, warna | [warna per batang], nilai per label)]; nilai None tidak digambar."""
     values = [v for _, _, row in series for v in row if v is not None]
     if pg is None or not values:
         return make_label("Grafik belum tersedia.", "muted")
@@ -66,8 +65,6 @@ def bar_chart(labels, series, x_label, fmt, x_max=None, label_width=150, label_i
 
 
 class ProbabilityList(QWidget):
-    """Tiga kemungkinan teratas model sebagai batang tipis."""
-
     def __init__(self, model_name, rows=3):
         super().__init__()
         layout = QVBoxLayout(self)

@@ -65,7 +65,6 @@ def describe_cost(cost):
 
 
 def parse_cost_rows(rows, device_type):
-    """Ubah baris biaya dari JSON menjadi {(jenis, kategori, kerusakan): (min, max, tengah)} dan daftar masalah."""
     costs, problems = {}, []
     for row in rows:
         category = " ".join(str(row.get("category", "")).split())
@@ -87,7 +86,6 @@ def parse_cost_rows(rows, device_type):
 
 
 def pick_market_options(rows, category):
-    """Tiga saran perangkat pengganti untuk satu kategori: termurah, menengah, dan termahal."""
     valid = [row for row in rows if row.get("category") == category and to_number(row.get("price")) is not None]
     valid.sort(key=lambda row: row["price"])
     if not valid:
@@ -108,8 +106,6 @@ def check_cost_coverage(costs, device_type, class_names):
 
 
 class DataService:
-    """Membaca nama fitur dan profil gejala dari workbook, serta biaya dan harga pasar dari data/reference_data.json."""
-
     def __init__(self, workbook_path=WORKBOOK_PATH, reference_path=REFERENCE_PATH):
         self.workbook_path = Path(workbook_path)
         self._profiles = {}
@@ -130,7 +126,6 @@ class DataService:
         return self._profiles[device_type]
 
     def load_reference(self, path):
-        """Biaya dan harga pasar. Bila berkas hilang atau rusak, diagnosis tetap jalan tanpa angka biaya."""
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:

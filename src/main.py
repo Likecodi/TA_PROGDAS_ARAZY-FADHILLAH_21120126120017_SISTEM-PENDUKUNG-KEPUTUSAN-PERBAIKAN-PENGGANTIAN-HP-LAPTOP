@@ -8,7 +8,6 @@ from .ui import MainWindow
 
 
 def choose_qt_backend():
-    """Di Linux/WSL pilih wayland bila pluginnya ada, selain itu xcb. Tanpa display, hentikan dengan pesan jelas."""
     if platform.system() != "Linux" or os.environ.get("QT_QPA_PLATFORM"):
         return
     plugins = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath)) / "platforms"

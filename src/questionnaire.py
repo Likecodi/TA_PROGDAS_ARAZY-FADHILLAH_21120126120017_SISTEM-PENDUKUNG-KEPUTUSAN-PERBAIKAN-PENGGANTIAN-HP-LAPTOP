@@ -12,7 +12,6 @@ INITIAL_KEYWORDS = ("turn_on", "wont_turn_on", "phone_dead", "cannot_charge", "d
 
 
 def class_profile(X, y):
-    """P(gejala = Ya | kelas) dengan smoothing Laplace. Baris = kelas, kolom = gejala."""
     X = pd.DataFrame(X)
     labels = np.asarray(y).astype(str)
     counts = X.groupby(labels).sum()
@@ -21,9 +20,6 @@ def class_profile(X, y):
 
 
 class Questionnaire:
-    """Pertanyaan mengerucut: 5 awal (luas) -> 10 pendalaman (membedakan kandidat teratas) -> 5 antisipasi
-    (memeriksa kemungkinan lain). Tanpa profile, pertanyaan diurutkan sesuai kolom."""
-
     def __init__(self, feature_names, device_type, profile=None):
         self.feature_names = list(feature_names)
         self.device_type = device_type

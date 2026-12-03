@@ -9,8 +9,6 @@ ASPECT = 3 / 4
 
 
 class MascotWidget(QWidget):
-    """Maskot dari assets/mascot/<state>.svg (rasio 3:4), selalu dimuat utuh di tengah widget."""
-
     def __init__(self, parent=None, asset_dir=MASCOT_DIR):
         super().__init__(parent)
         self.state = "idle"

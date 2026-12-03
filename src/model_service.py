@@ -5,8 +5,6 @@ from .config import MODEL_FILES
 
 
 class MissingAsIndicator(BaseEstimator, TransformerMixin):
-    """Jawaban kosong (NaN) -> 0, ditambah kolom penanda 'hilang' per fitur. Dipakai notebook dan aplikasi."""
-
     def fit(self, X, y=None):
         self.n_features_in_ = X.shape[1]
         return self

@@ -46,6 +46,7 @@ def clear_layout(layout):
 
 class AnalysisPage(QWidget):
     analysis_saved = Signal()
+
     def __init__(self, data, models, history):
         super().__init__()
         self.data, self.models, self.history = data, models, history
@@ -525,7 +526,6 @@ class AnalysisPage(QWidget):
         self.refresh_comparison()
 
     def _read_inputs(self):
-        """(harga pengganti, ambang persen, pesan salah)."""
         def parse(text):
             number = to_number(text) if text.strip() else None
             return number, bool(text.strip()) and (number is None or number < 0)
