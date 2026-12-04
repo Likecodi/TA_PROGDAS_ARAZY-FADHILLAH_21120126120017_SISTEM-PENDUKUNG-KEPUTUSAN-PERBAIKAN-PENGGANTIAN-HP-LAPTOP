@@ -39,6 +39,7 @@ MASCOT_LINES = {
     "no": ["Oke, dicatat.", "Baik, lanjut ya.", "Terima kasih, lanjut."],
     "unknown": ["Tidak masalah kalau belum yakin.", "Boleh dilewati, kita lanjut."],
     "back": "Silakan jawab lagi, boleh diubah.",
+    "resume": "Oke, kita lanjutkan dari jawaban sebelumnya ya.",
     "result": "Ini hasil sementaranya. Ingat, ini perkiraan, bukan keputusan akhir.",
     "result_few": "Jawabanmu masih sedikit, jadi hasil ini belum terlalu bisa diandalkan.",
     "result_differ": "Dua model punya pendapat berbeda. Sebaiknya periksakan ke teknisi.",

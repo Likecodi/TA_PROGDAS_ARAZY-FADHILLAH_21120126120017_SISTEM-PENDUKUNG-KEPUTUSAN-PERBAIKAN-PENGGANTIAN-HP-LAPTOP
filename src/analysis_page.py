@@ -55,6 +55,7 @@ class AnalysisPage(QWidget):
         self._results, self._costs = {}, {}
         self._market_choice = None
         self._saved = False
+        self._resume = self._restore_pending = None
         self.cost_problems = []
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -336,14 +337,45 @@ class AnalysisPage(QWidget):
         except Exception as exc:
             self.setup_notice.setText(f"Diagnosis belum bisa dimulai: {exc}")
             return
-        self.session = Questionnaire(features, self.device_type, self.data.symptom_profile(self.device_type))
+        session = Questionnaire(features, self.device_type, self.data.symptom_profile(self.device_type))
+        self._begin(self.profile, session, bundle, MASCOT_LINES["start"])
+
+    def _begin(self, profile, session, bundle, line, resume=None):
+        self.profile, self.session = profile, session
         self._saved, self._results, self._costs = False, {}, {}
+        self._resume = self._restore_pending = resume
         self.cost_problems = self.data.cost_problems + check_cost_coverage(
-            self.data.costs, self.device_type, bundle["metadata"]["class_names"])
-        self.chip.setText(self.profile.label())
-        self.diag_panel.speak(MASCOT_LINES["start"], "idle")
+            self.data.costs, session.device_type, bundle["metadata"]["class_names"])
+        self.chip.setText(profile.label())
+        self.diag_panel.speak(line, "idle")
         self.stages.setCurrentIndex(DIAGNOSIS)
         self.render_question()
+
+    def resume(self, record):
+        if self.has_unsaved() and not self.ask("Ganti sesi yang berjalan?", "Ada jawaban atau hasil yang belum disimpan. "
+                                                "Melanjutkan analisis tersimpan akan menggantinya.", "Ganti", "Batal"):
+            return False
+        device = record.get("device_type")
+        profile_cls = HPProfile if device == "hp" else LaptopProfile
+        try:
+            profile = profile_cls(record.get("brand", ""), record.get("model", ""), record.get("category", ""))
+            features = self.data.feature_names(device)
+            bundle = self.models.load(device)
+        except Exception as exc:
+            self.tell("Analisis belum bisa dilanjutkan", str(exc))
+            return False
+        session = Questionnaire(features, device, self.data.symptom_profile(device))
+        saved = record.get("answers", {})
+        session.asked_order = [f for f in record.get("question_order", []) if f in features]
+        session.answers = {f: saved.get(f) for f in session.asked_order}
+        if session.available() is None:
+            self.tell("Tidak ada pertanyaan tersisa", "Semua pertanyaan untuk analisis ini sudah dijawab atau batas pertanyaan "
+                      "sudah tercapai, jadi tidak ada yang bisa dilanjutkan.")
+            return False
+        self.device_type, self.category = device, profile.category
+        self._begin(profile, session, bundle, MASCOT_LINES["resume"], resume=record)
+        self._saved = True
+        return True
 
     # ---------- tahap diagnosis ----------
     def render_question(self):
@@ -419,8 +451,11 @@ class AnalysisPage(QWidget):
             return
         dialog = ReviewDialog(self.session.review(), self)
         if dialog.exec() == QDialog.DialogCode.Accepted:
-            for feature, value in dialog.changes().items():
+            changes = dialog.changes()
+            for feature, value in changes.items():
                 self.session.answer(feature, value)
+            if changes:
+                self._saved = False
             self.render_question()
 
     def finish_diagnosis(self):
@@ -462,12 +497,30 @@ class AnalysisPage(QWidget):
         self._fill_market_options()
         self.replacement.clear()
         self.threshold.clear()
+        if self._restore_pending:
+            self._restore_inputs(self._restore_pending)
+            self._restore_pending = None
         self.save_status.setText("")
+        self.save_button.setText("Perbarui analisis" if self._resume else "Simpan analisis")
         self.save_button.setEnabled(True)
         self.cost_notice.setText(" ".join(self.cost_problems[:2]))
         self._fill_summary()
         self.refresh_comparison()
         self.stages.setCurrentIndex(RESULT)
+
+    def _restore_inputs(self, record):
+        price = record.get("replacement_price")
+        if price is not None:
+            self.replacement.setText(str(int(price)))
+            if record.get("replacement_source") == "market":
+                options = self.data.market_options(self.session.device_type, self.profile.category)
+                for option, button in zip(options, self.market_group.buttons()):
+                    if option["name"] == record.get("replacement_name") and option["price"] == price:
+                        button.setChecked(True)
+                        self._market_choice = option
+                        break
+        if record.get("threshold_percent") is not None:
+            self.threshold.setText(f"{record['threshold_percent']:g}")
 
     def _fill_summary(self):
         session = self.session
@@ -573,15 +626,19 @@ class AnalysisPage(QWidget):
         name = self._market_choice["name"] if self._market_choice else None
         snapshot = build_snapshot(self.profile, self.session, self._results, self._costs, price, source, percent,
                                   self.models.version(self.session.device_type), name)
+        updated = False
         try:
-            self.history.add(snapshot)
+            if self._resume:
+                updated = self.history.update(self._resume.get("id"), snapshot) is not None
+            if not updated:
+                self.history.add(snapshot)
         except Exception as exc:
             self.save_status.setText("")
             self.cost_notice.setText(f"Analisis belum bisa disimpan: {exc}")
             return
         self._saved = True
         self.save_button.setEnabled(False)
-        self.save_status.setText("Tersimpan di Log Analisis.")
+        self.save_status.setText("Analisis diperbarui di Log Analisis." if updated else "Tersimpan di Log Analisis.")
         self.analysis_saved.emit()
 
     # ---------- mulai ulang ----------
@@ -597,4 +654,5 @@ class AnalysisPage(QWidget):
     def reset(self):
         self.session = self.profile = None
         self._results, self._costs, self._saved = {}, {}, False
+        self._resume = self._restore_pending = None
         self.stages.setCurrentIndex(SETUP)

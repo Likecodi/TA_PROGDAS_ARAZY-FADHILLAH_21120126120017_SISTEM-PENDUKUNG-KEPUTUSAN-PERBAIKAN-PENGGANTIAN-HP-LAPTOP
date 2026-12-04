@@ -562,3 +562,63 @@ def test_mixed_answers_are_not_treated_as_spam(window):
     page = start(window)
     for v in [1] * (SAME_ANSWER_LIMIT - 1) + [0, 1]: page.answer(v)
     assert page.stages.currentIndex() == DIAGNOSIS
+
+
+def test_history_update_keeps_id_and_timestamp(tmp_path):
+    hist = HistoryService(tmp_path / 'h.json')
+    first = hist.add({'id': 'a', 'timestamp': 't0', 'x': 1})
+    hist.add({'id': 'b', 'timestamp': 't1'})
+    updated = hist.update('a', {'id': 'zzz', 'timestamp': 'baru', 'x': 2})
+    assert updated['id'] == 'a' and updated['timestamp'] == 't0' and updated['x'] == 2 and updated['updated_at']
+    assert [r['id'] for r in hist.read_all()] == ['a', 'b'] and hist.get('a')['x'] == 2
+    assert hist.update('tidak-ada', {'x': 3}) is None and first['x'] == 1
+
+
+def test_resume_from_log_continues_questions_and_updates_record(window):
+    page = start(window)
+    for v in (1, 0, 1, 0, 1, 0, 1, 0): page.answer(v)
+    page.show_results()
+    page.replacement.setText('3500000'); page.threshold.setText('40')
+    page.save_analysis()
+    saved = window.history.read_all()
+    assert len(saved) == 1 and saved[0]['question_count'] == 8
+    old_order = list(saved[0]['question_order'])
+    window.navigate('Log Analisis')
+    assert not window.resume_button.isEnabled()
+    window.history_list.setCurrentRow(0)
+    assert window.resume_button.isEnabled()
+    window.resume_button.click()
+    assert window.current_page == 'Analisis' and page.stages.currentIndex() == DIAGNOSIS
+    assert page.session.asked_order == old_order and page.session.answered_count == 8
+    assert page.chip.text() == 'HP · Android' and not page.has_unsaved()
+    assert page._current is not None and page._current not in old_order
+    for v in (1, 0, 0): page.answer(v)
+    assert page.has_unsaved() and len(page.session.asked_order) == 11
+    page.show_results()
+    assert page.replacement.text() == '3500000' and page.threshold.text() == '40'
+    assert page.save_button.text() == 'Perbarui analisis'
+    page.save_analysis()
+    rows = window.history.read_all()
+    assert len(rows) == 1 and rows[0]['id'] == saved[0]['id'] and rows[0]['timestamp'] == saved[0]['timestamp']
+    assert rows[0]['question_count'] == 11 and rows[0]['updated_at'] and rows[0]['replacement_price'] == 3500000
+    assert 'Analisis diperbarui' in page.save_status.text() and not page.has_unsaved()
+    window.navigate('Log Analisis'); window.history_list.setCurrentRow(0)
+    assert 'Terakhir diperbarui' in window.history_detail.toHtml()
+    page.new_diagnosis(); assert page.stages.currentIndex() == SETUP
+    start(window); assert page._resume is None
+    for v in (1, 0, 1, 0, 1, 0): page.answer(v)
+    page.show_results(); assert page.save_button.text() == 'Simpan analisis'
+
+
+def test_resume_refused_when_no_questions_left(window):
+    page = start(window)
+    features = list(page.session.feature_names)
+    for _ in range(SOFT_LIMIT_QUESTIONS): page.answer(1 if page.session.answered_count % 2 else 0)
+    page.show_results(); page.save_analysis()
+    told = []
+    page.tell = lambda title, text: told.append(title)
+    window.navigate('Log Analisis'); window.history_list.setCurrentRow(0)
+    page.new_diagnosis()
+    window.resume_button.click()
+    assert told == ['Tidak ada pertanyaan tersisa'] and window.current_page == 'Log Analisis'
+    assert features

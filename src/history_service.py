@@ -73,6 +73,19 @@ class HistoryService:
         self._write(rows)
         return rows[-1]
 
+    def update(self, record_id, record):
+        rows = self.read_all()
+        for index, row in enumerate(rows):
+            if row.get("id") == record_id:
+                updated = dict(json_safe(record))
+                updated["id"] = record_id
+                updated["timestamp"] = row.get("timestamp", updated.get("timestamp"))
+                updated["updated_at"] = datetime.now(timezone.utc).isoformat()
+                rows[index] = updated
+                self._write(rows)
+                return updated
+        return None
+
     def get(self, record_id):
         return next((row for row in self.read_all() if row.get("id") == record_id), None)
 

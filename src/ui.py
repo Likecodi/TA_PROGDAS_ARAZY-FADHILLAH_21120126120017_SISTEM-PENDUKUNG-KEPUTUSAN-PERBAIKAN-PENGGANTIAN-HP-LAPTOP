@@ -98,6 +98,11 @@ class MainWindow(QMainWindow):
         self.history_detail.setReadOnly(True)
         detail.addWidget(self.history_detail, 3)
         detail.addWidget(self._chart_card("Perbandingan biaya", "chart_host"), 2)
+        self.resume_button = QPushButton("Lanjutkan analisis terpilih")
+        self.resume_button.setObjectName("primary")
+        self.resume_button.setEnabled(False)
+        self.resume_button.clicked.connect(self.resume_history)
+        detail.addWidget(self.resume_button)
         delete = QPushButton("Hapus analisis terpilih")
         delete.setObjectName("quiet")
         delete.clicked.connect(self.delete_history)
@@ -126,8 +131,15 @@ class MainWindow(QMainWindow):
             item.setData(Qt.ItemDataRole.UserRole, record.get("id"))
             self.history_list.addItem(item)
 
+    def resume_history(self):
+        item = self.history_list.currentItem()
+        record = item and self.history.get(item.data(Qt.ItemDataRole.UserRole))
+        if record and self.analysis.resume(record):
+            self.navigate("Analisis")
+
     def show_history_detail(self, current, previous=None):
         clear_layout(self.chart_host)
+        self.resume_button.setEnabled(current is not None)
         if not current:
             return
         record = self.history.get(current.data(Qt.ItemDataRole.UserRole))
@@ -142,6 +154,7 @@ class MainWindow(QMainWindow):
         if item and QMessageBox.question(self, "Konfirmasi hapus", "Hapus analisis terpilih?") == QMessageBox.StandardButton.Yes:
             self.history.delete(item.data(Qt.ItemDataRole.UserRole))
             self.refresh_history()
+            self.resume_button.setEnabled(False)
             self.history_detail.clear()
             clear_layout(self.chart_host)
 
@@ -277,6 +290,8 @@ def describe_record(record):
     brand = f"{record.get('brand', '')} {record.get('model', '')}".strip()
     if brand:
         rows.append(f"<p>Perangkat: {escape(brand)}</p>")
+    if record.get("updated_at"):
+        rows.append(f"<p>Terakhir diperbarui: {escape(pretty_time(record['updated_at']))}</p>")
     rows.append(f"<p>{record.get('question_count', 0)} pertanyaan dijawab · versi model: {escape(pretty_time(record.get('model_version')))}</p>")
     for name, title in MODEL_TITLES.items():
         prediction = (record.get("predictions", {}).get(name) or {}).get("prediction")
