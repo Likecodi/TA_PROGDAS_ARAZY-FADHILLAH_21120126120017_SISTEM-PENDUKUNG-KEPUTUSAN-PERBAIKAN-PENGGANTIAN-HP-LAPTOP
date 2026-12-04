@@ -67,7 +67,6 @@ class AnalysisPage(QWidget):
                             ("3", lambda: self.answer(None)), ("Backspace", self.go_back)):
             QShortcut(QKeySequence(key), self, activated=lambda a=action: self.stages.currentIndex() == DIAGNOSIS and a())
 
-    # ---------- tampilan ----------
     def _build_setup(self):
         page = QWidget()
         layout = QHBoxLayout(page)
@@ -299,7 +298,6 @@ class AnalysisPage(QWidget):
         layout.addStretch(1)
         return widgets
 
-    # ---------- tahap persiapan ----------
     def _toggle_details(self, opened):
         self.details.setVisible(opened)
         self.fold.setText(("▾" if opened else "▸") + " Detail opsional (merek dan model)")
@@ -377,7 +375,6 @@ class AnalysisPage(QWidget):
         self._saved = True
         return True
 
-    # ---------- tahap diagnosis ----------
     def render_question(self):
         session = self.session
         self._current = session.available()
@@ -477,7 +474,6 @@ class AnalysisPage(QWidget):
         box.exec()
         return box.clickedButton() is yes
 
-    # ---------- tahap hasil ----------
     def show_results(self):
         blocker = self.session.result_blocker()
         if blocker:
@@ -641,7 +637,6 @@ class AnalysisPage(QWidget):
         self.save_status.setText("Analisis diperbarui di Log Analisis." if updated else "Tersimpan di Log Analisis.")
         self.analysis_saved.emit()
 
-    # ---------- mulai ulang ----------
     def has_unsaved(self):
         return self.session is not None and bool(self.session.answers) and not self._saved
 

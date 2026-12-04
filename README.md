@@ -102,5 +102,4 @@ sendiri tidak melatih model.
 
 ## Catatan
 
-Data latih bersifat sintetis, jadi akurasi tinggi tidak menggambarkan kondisi dunia nyata. Biaya dan harga adalah
-perkiraan dan bisa berbeda dari harga sebenarnya. Hasil tidak menggantikan pemeriksaan teknisi.
+Perlu diketahui bahwa data latih yang digunakan pada project ini merupakan data sintetis, sehingga akurasi tinggi bukan menggambarkan kondisi pada dunia nyata. Biaya dan harga adalah perkiraan dan bisa berbeda dari harga yang sebenarnya. Hasil yang diberikan tidak menggantikan pemeriksaan dari teknisi, hanya memberikan gambaran awal.

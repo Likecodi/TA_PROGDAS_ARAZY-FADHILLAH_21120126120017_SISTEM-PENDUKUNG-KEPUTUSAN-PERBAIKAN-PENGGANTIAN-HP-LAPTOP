@@ -144,11 +144,9 @@ class Questionnaire:
         return pd.DataFrame([row], columns=self.feature_names)
 
     def is_same_answer_spam(self):
-        """True bila semua jawaban sampai batas SAME_ANSWER_LIMIT persis sama (Ya semua, Tidak semua, atau Tidak yakin semua)."""
         return len(self.asked_order) >= SAME_ANSWER_LIMIT and len(set(self.answers.values())) == 1
 
     def result_blocker(self):
-        """Alasan hasil belum boleh dibuat, atau None bila jawaban cukup dan masuk akal."""
         known = [value for value in self.answers.values() if value is not None]
         if self.answers and not known:
             return "Semua jawabanmu Tidak yakin, jadi belum ada informasi untuk dianalisis."

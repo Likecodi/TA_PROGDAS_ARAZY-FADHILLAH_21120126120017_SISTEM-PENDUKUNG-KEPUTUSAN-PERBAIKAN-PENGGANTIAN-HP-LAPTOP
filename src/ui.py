@@ -73,13 +73,11 @@ class MainWindow(QMainWindow):
         if name == "Informasi Model":
             self.refresh_model_info()
 
-    # ---------- Analisis ----------
     def _build_analysis(self):
         self.analysis = AnalysisPage(self.data, self.models, self.history)
         self.analysis.analysis_saved.connect(self.refresh_history)
         return self.analysis
 
-    # ---------- Log Analisis ----------
     def _build_history(self):
         page = QWidget()
         layout = QVBoxLayout(page)
@@ -158,7 +156,6 @@ class MainWindow(QMainWindow):
             self.history_detail.clear()
             clear_layout(self.chart_host)
 
-    # ---------- Informasi Model ----------
     def _chart_card(self, title, host_name):
         card = make_card()
         layout = QVBoxLayout(card)

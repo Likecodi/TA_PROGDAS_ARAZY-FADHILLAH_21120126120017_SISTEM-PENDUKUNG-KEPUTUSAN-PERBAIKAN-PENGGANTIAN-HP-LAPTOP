@@ -1,5 +1,3 @@
-/* Token: bg #0B0B10 | surface #21151B | surface_alt #2B1B23 | border #3A2530 | accent #A3213A | accent_hover #C42A47
-   accent_text #FF5C77 | text #F2E9EC | muted #B9A9B0 | success #3DDC97 | warn #F5B544 | cyan #4FD1E8 (sama dengan config.COLORS) */
 QMainWindow, QWidget { background: #0B0B10; color: #F2E9EC; font-size: 14px; }
 QLabel { background: transparent; }
 QToolTip { background: #2B1B23; color: #F2E9EC; border: 1px solid #3A2530; padding: 4px 8px; }
